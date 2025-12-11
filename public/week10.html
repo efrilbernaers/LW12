@@ -1,0 +1,224 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 2</title>
+
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/flexboxes.css">
+    <link rel="stylesheet" href="assets/nav.css">
+    <link rel="stylesheet" href="assets/typography.css">
+</head>
+<body>
+  
+  <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamburger Menu Horizontaal</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Wrapper voor hamburger + nav */
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        position: relative;
+    }
+
+    /* Hamburger icoon */
+    .hamburger {
+        width: 40px;
+        height: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    .hamburger div {
+        width: 100%;
+        height: 5px;
+        background-color: #a35353;
+    }
+
+    /* Navigatiebalk - horizontaal naast hamburger */
+    nav {
+        display: none; /* standaard verborgen */
+        flex-direction: row;
+    }
+
+    nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 10px;
+    }
+
+    nav ul li {
+        position: relative;
+    }
+
+    nav ul li a {
+        display: block;
+        color: #a35353;
+        text-align: center;
+        padding: 14px 20px;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    nav ul li a:hover {
+        color: #fff;
+        background-color: #a35353;
+    }
+
+    /* Dropdown content */
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #a35353;
+        min-width: 160px;
+        z-index: 1000;
+        flex-direction: column;
+        border-radius: 4px;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #111;
+    }
+
+    /* Pijltje naast Weken */
+    .arrow {
+        margin-left: 5px;
+        border: solid #a35353;
+        border-width: 0 2px 2px 0;
+        display: inline-block;
+        padding: 3px;
+        transform: rotate(45deg);
+        transition: transform 0.2s;
+    }
+
+    .dropdown.open .arrow {
+        transform: rotate(-135deg);
+    }
+</style>
+</head>
+<body>
+
+<div class="nav-wrapper">
+    <!-- Hamburger icoon -->
+    <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- Navigatiebalk -->
+    <nav id="navMenu">
+        <ul>
+            <li><a href="index.html">Startpagina</a></li>
+
+            <!-- Dropdown Weken -->
+            <li class="dropdown" id="weeksDropdown">
+                <a>Weken <span class="arrow"></span></a>
+                <div class="dropdown-content">
+                    <a href="week1.html">Week 1</a>
+                    <a href="week2.html">Week 2</a>
+                    <a href="week3.html">Week 3</a>
+                    <a href="week4.html">Week 4</a>
+                    <a href="week5.html">Week 5</a>
+                    <a href="week6.html">Week 6</a>
+                    <a href="week7.html">Week 7</a>
+                    <a href="week8.html">Week 8</a>
+                    <a href="week9.html">Week 9</a>
+                    <a href="week10.html">Week 10</a>
+                    <a href="week11.html">Week 11</a>
+                    <a href="week12.html">Week 12</a>
+                    <a href="week13.html">Week 13</a>
+                </div>
+            </li>
+
+            <li><a href="contact.html">Contacten</a></li>
+        </ul>
+    </nav>
+</div>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    const weeksDropdown = document.getElementById('weeksDropdown');
+
+    // Klik op hamburger opent/sluit de navigatiebalk
+    hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if(navMenu.style.display === "flex") {
+            navMenu.style.display = "none";
+        } else {
+            navMenu.style.display = "flex";
+        }
+    });
+
+    // Klik op dropdown Weken opent/sluit submenu
+    weeksDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dropdown = weeksDropdown.querySelector('.dropdown-content');
+        dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        weeksDropdown.classList.toggle('open');
+    });
+
+    // Klik buiten sluit alles
+    document.addEventListener('click', () => {
+        navMenu.style.display = 'none';
+        const dropdown = weeksDropdown.querySelector('.dropdown-content');
+        dropdown.style.display = 'none';
+        weeksDropdown.classList.remove('open');
+    });
+</script>
+
+
+    <div class="container">
+        <div class="title">
+            Efril Bernaers projectdocumentatie PRTT1
+        </div>
+
+        <div>
+            <ul class="vertical-buttons">
+                <li><a href="index.html"> < Startpagina</a></li>
+            </ul>
+        </div>
+        <page>
+            <h1>lesweek 10</h1> 
+            <h2>27/11/2025</h2>
+            <p> In week 10 hebben we verder gewerkt aan onze HTML tailwind. </p>
+            <p> In de les hebben we dit moeten indienen om 17:00.</p>
+            <p> Die dag had ik een probleem met Netlify en dat hij mijn html niet correct wou tonen en de stijlen niet aannam.</p>
+            <p> Dus had ik deze niet meteen kunnen indienen. Na de les heb ik dit probleem proberen oplossen. Wat ook gelukt is.Hierna heb ik het ingedient.</p> 
+            <p> We zijn dan ook begonnen met onze telefoon schermen interactief te maken. Maar ik had dit vorige week al gedaan. Dus heb ik mij meer gericht op HTML VS code.</p>
+           
+<footer>
+                </div>
+            </div>
+        </page>
+    </div>
+</body>
+</html>
+<html lang="nl"></html>
